@@ -37,60 +37,35 @@
 
 ## Pseudocode
 
-### User::login
+### Borrow Book Function
 
-FUNCTION login(inputPassword)
-    IF inputPassword == password
-        RETURN true
-    ELSE
-        RETURN false
-END FUNCTION
-
-### LibrarySystem::searchByTitle
-
-FUNCTION searchByTitle(title)
-    found <- false
-    FOR each book in books
-        IF book.title contains title
-            display book details
-            found <- true
-        END IF
-    END FOR
-
-    IF found == false
-        print "No books found."
-    END IF
-END FUNCTION
-
-### LibrarySystem::borrowBook
-
+```text
 FUNCTION borrowBook(memberId, bookId)
-    book <- find book by ID
-    member <- find member by ID
 
-    IF book not found OR member not found
+    find member using memberId
+    find book using bookId
+
+    IF member not found OR book not found
         RETURN false
     END IF
 
-    IF member.borrowedBookIds.size >= borrowLimit
-        print "Borrow limit reached."
+    IF member already borrowed 5 books
+        DISPLAY "Borrow limit reached"
         RETURN false
     END IF
 
-    IF book.status != "Available"
-        print "Book is not available."
+    IF book status is not "Available"
+        DISPLAY "Book is not available"
         RETURN false
     END IF
 
-    dueDate <- current date + 14 days
-    success <- book.borrow(memberId, dueDate)
+    set book status to "Borrowed"
+    set borrowedBy to memberId
+    add bookId to member borrowed list
 
-    IF success
-        add bookId to member.borrowedBookIds
-        print "Book borrowed successfully."
-        RETURN true
-    END IF
+    DISPLAY "Book borrowed successfully"
 
-    RETURN false
+    RETURN true
+
 END FUNCTION
-
+```
