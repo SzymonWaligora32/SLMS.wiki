@@ -37,13 +37,68 @@
 
 ## Pseudocode
 
-### Borrow Book Function
+### Main Program
+
+```text
+START
+
+    Create LibrarySystem
+    Add sample books
+    Add sample member
+
+    REPEAT
+        Display menu
+
+        1 Show all books
+        2 Search book by title
+        3 Borrow book
+        4 Return book
+        5 Reserve book
+        6 View borrowed books
+        0 Exit
+
+        Input user choice
+
+        IF choice = 1
+            Display all books
+
+        ELSE IF choice = 2
+            Ask user for title
+            Search book by title
+
+        ELSE IF choice = 3
+            Ask user for book ID
+            Borrow book
+
+        ELSE IF choice = 4
+            Ask user for book ID
+            Return book
+
+        ELSE IF choice = 5
+            Ask user for book ID
+            Reserve book
+
+        ELSE IF choice = 6
+            Display borrowed books
+
+        ELSE IF choice = 0
+            Exit program
+
+        ELSE
+            Display "Invalid choice"
+
+    UNTIL user exits program
+
+END
+```
+
+### Borrow Book
 
 ```text
 FUNCTION borrowBook(memberId, bookId)
 
-    find member using memberId
-    find book using bookId
+    Find member
+    Find book
 
     IF member not found OR book not found
         RETURN false
@@ -54,16 +109,75 @@ FUNCTION borrowBook(memberId, bookId)
         RETURN false
     END IF
 
-    IF book status is not "Available"
+    IF book status is not Available
         DISPLAY "Book is not available"
         RETURN false
     END IF
 
-    set book status to "Borrowed"
+    set book status to Borrowed
     set borrowedBy to memberId
-    add bookId to member borrowed list
+    add book to member borrowed list
 
     DISPLAY "Book borrowed successfully"
+
+    RETURN true
+
+END FUNCTION
+```
+
+### Return Book
+
+```text
+FUNCTION returnBook(memberId, bookId)
+
+    Find member
+    Find book
+
+    IF member not found OR book not found
+        RETURN false
+    END IF
+
+    IF member did not borrow book
+        DISPLAY "Invalid return"
+        RETURN false
+    END IF
+
+    set book status to Available
+    set borrowedBy to -1
+    remove book from member borrowed list
+
+    DISPLAY "Book returned successfully"
+
+    RETURN true
+
+END FUNCTION
+```
+
+### Reserve Book
+
+```text
+FUNCTION reserveBook(memberId, bookId)
+
+    Find member
+    Find book
+
+    IF member not found OR book not found
+        RETURN false
+    END IF
+
+    IF book status is not Borrowed
+        DISPLAY "Only borrowed books can be reserved"
+        RETURN false
+    END IF
+
+    IF book already reserved
+        DISPLAY "Book already reserved"
+        RETURN false
+    END IF
+
+    set reservedBy to memberId
+
+    DISPLAY "Book reserved successfully"
 
     RETURN true
 
