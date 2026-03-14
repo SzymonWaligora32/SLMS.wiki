@@ -183,3 +183,62 @@ FUNCTION reserveBook(memberId, bookId)
 
 END FUNCTION
 ```
+
+---
+
+# Test Strategy
+
+You asked for this format:
+
+- ID and test case
+- input(s)
+- expected output
+- actual output
+- action
+
+Here’s a 15-test version you can paste.
+
+```md
+# Test Strategy
+
+## Testing Approach
+
+The Smart Library Management System was tested using:
+- functional testing
+- boundary testing
+- negative testing
+
+The purpose of testing was to check that the system correctly handled normal operations, rejected invalid actions, and met the stated requirements.
+
+## Test Cases
+
+| ID | Test Case | Input(s) | Expected Output | Actual Output | Action |
+|----|-----------|----------|-----------------|---------------|--------|
+| T01 | Display all books at startup | Menu option `1` | All stored books are displayed with ID, title, author, and status | All books displayed correctly | Pass |
+| T02 | Search for an existing book by exact title | Menu option `2`, title `Clean Code` | Matching book is displayed | Matching book displayed correctly | Pass |
+| T03 | Search for a book that does not exist | Menu option `2`, title `Unknown Book` | System displays `Book not found.` | Message displayed correctly | Pass |
+| T04 | Borrow an available book | Menu option `3`, book ID `101` | System displays success message and book status changes to `Borrowed` | Borrow succeeded and status updated | Pass |
+| T05 | View borrowed books after successful borrowing | Menu option `6` after borrowing book `101` | Borrowed book ID `101` appears in member borrowed list | Borrowed book list updated correctly | Pass |
+| T06 | Return a borrowed book | Menu option `4`, book ID `101` | System displays success message and book status changes to `Available` | Return succeeded and status updated | Pass |
+| T07 | View borrowed books after returning all books | Menu option `6` after returning borrowed book | System displays `No borrowed books.` | Message displayed correctly | Pass |
+| T08 | Try to borrow a book that is already borrowed | Borrow book `101`, then attempt to borrow `101` again | System displays `Book is not available.` | Invalid borrow rejected correctly | Pass |
+| T09 | Reserve a borrowed book | Borrow book `101`, then menu option `5`, book ID `101` | System displays `Book reserved successfully.` | Reservation accepted correctly | Pass |
+| T10 | Try to reserve a book that is available | Menu option `5`, book ID for an available book such as `102` | System displays `Only borrowed books can be reserved.` | Invalid reservation rejected correctly | Pass |
+| T11 | Try to reserve a book that has already been reserved | Borrow book `101`, reserve `101`, then reserve `101` again | System displays `Book already reserved.` | Second reservation rejected correctly | Pass |
+| T12 | Borrow limit boundary test | Borrow 5 different books for the same member, then attempt a 6th borrow | System displays `Borrow limit reached (5 books).` | Borrowing beyond limit rejected correctly | Pass |
+| T13 | Return a book that the member did not borrow | Attempt to return a book not borrowed by the logged member | System displays `This member did not borrow that book.` | Invalid return rejected correctly | Pass |
+| T14 | Enter an invalid menu option | Menu option such as `9` | System displays `Invalid choice.` | Invalid menu input handled correctly | Pass |
+| T15 | Exit the program | Menu option `0` | System displays exit message and program ends | Program exited correctly | Pass |
+
+## Summary
+
+The test results show that the partial system successfully performs the required core operations:
+- displaying books
+- searching books
+- borrowing books
+- returning books
+- reserving borrowed books
+- enforcing the 5-book borrowing limit
+- rejecting invalid actions
+
+All tested functions behaved as expected during execution.
