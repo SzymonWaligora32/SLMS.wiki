@@ -184,24 +184,9 @@ FUNCTION reserveBook(memberId, bookId)
 END FUNCTION
 ```
 
----
+## Test Strategy
 
-# Test Strategy
-
-You asked for this format:
-
-- ID and test case
-- input(s)
-- expected output
-- actual output
-- action
-
-Here’s a 15-test version you can paste.
-
-```md
-# Test Strategy
-
-## Testing Approach
+### Testing Approach
 
 The Smart Library Management System was tested using:
 - functional testing
@@ -210,7 +195,7 @@ The Smart Library Management System was tested using:
 
 The purpose of testing was to check that the system correctly handled normal operations, rejected invalid actions, and met the stated requirements.
 
-## Test Cases
+### Test Cases
 
 | ID | Test Case | Input(s) | Expected Output | Actual Output | Action |
 |----|-----------|----------|-----------------|---------------|--------|
@@ -229,16 +214,3 @@ The purpose of testing was to check that the system correctly handled normal ope
 | T13 | Return a book that the member did not borrow | Attempt to return a book not borrowed by the logged member | System displays `This member did not borrow that book.` | Invalid return rejected correctly | Pass |
 | T14 | Enter an invalid menu option | Menu option such as `9` | System displays `Invalid choice.` | Invalid menu input handled correctly | Pass |
 | T15 | Exit the program | Menu option `0` | System displays exit message and program ends | Program exited correctly | Pass |
-
-## Summary
-
-The test results show that the partial system successfully performs the required core operations:
-- displaying books
-- searching books
-- borrowing books
-- returning books
-- reserving borrowed books
-- enforcing the 5-book borrowing limit
-- rejecting invalid actions
-
-All tested functions behaved as expected during execution.
