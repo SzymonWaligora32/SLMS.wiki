@@ -37,65 +37,60 @@
 
 ## Pseudocode
 
-```md
-# Pseudocode
+### User::login
 
-## Main Program
+FUNCTION login(inputPassword)
+    IF inputPassword == password
+        RETURN true
+    ELSE
+        RETURN false
+END FUNCTION
 
-```text
-START
+### LibrarySystem::searchByTitle
 
-    Create LibrarySystem object
-    Create sample books
-    Add sample books to system
-    Create sample member
-    Add sample member to system
+FUNCTION searchByTitle(title)
+    found <- false
+    FOR each book in books
+        IF book.title contains title
+            display book details
+            found <- true
+        END IF
+    END FOR
 
-    REPEAT
-        Display main menu
-        1. Show all books
-        2. Search book by title
-        3. Borrow book
-        4. Return book
-        5. Reserve book
-        6. View borrowed books
-        0. Exit
+    IF found == false
+        print "No books found."
+    END IF
+END FUNCTION
 
-        Input user choice
+### LibrarySystem::borrowBook
 
-        CASE choice OF
+FUNCTION borrowBook(memberId, bookId)
+    book <- find book by ID
+    member <- find member by ID
 
-            1:
-                Display all books
+    IF book not found OR member not found
+        RETURN false
+    END IF
 
-            2:
-                Ask user for title
-                Search books by title
-                Display result
+    IF member.borrowedBookIds.size >= borrowLimit
+        print "Borrow limit reached."
+        RETURN false
+    END IF
 
-            3:
-                Ask user for book ID
-                Attempt to borrow selected book
+    IF book.status != "Available"
+        print "Book is not available."
+        RETURN false
+    END IF
 
-            4:
-                Ask user for book ID
-                Attempt to return selected book
+    dueDate <- current date + 14 days
+    success <- book.borrow(memberId, dueDate)
 
-            5:
-                Ask user for book ID
-                Attempt to reserve selected book
+    IF success
+        add bookId to member.borrowedBookIds
+        print "Book borrowed successfully."
+        RETURN true
+    END IF
 
-            6:
-                Display borrowed books for member
+    RETURN false
+END FUNCTION
 
-            0:
-                Display exit message
-
-            DEFAULT:
-                Display invalid choice message
-
-        END CASE
-
-    UNTIL choice = 0
-
-END
