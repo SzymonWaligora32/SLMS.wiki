@@ -186,17 +186,6 @@ END FUNCTION
 
 ## Test Strategy
 
-### Testing Approach
-
-The Smart Library Management System was tested using:
-- functional testing
-- boundary testing
-- negative testing
-
-The purpose of testing was to check that the system correctly handled normal operations, rejected invalid actions, and met the stated requirements.
-
-### Test Cases
-
 | ID | Test Case | Input(s) | Expected Output | Actual Output | Action |
 |----|-----------|----------|-----------------|---------------|--------|
 | T01 | Display all books at startup | Menu option `1` | All stored books are displayed with ID, title, author, and status | All books displayed correctly | Pass |
