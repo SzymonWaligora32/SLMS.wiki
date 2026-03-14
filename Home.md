@@ -34,3 +34,68 @@
 
 ## Class diagram
 <img width="1360" height="813" alt="image" src="https://github.com/user-attachments/assets/f9fe3deb-d0e0-4c27-b95e-cf34e53e9184" />
+
+## Pseudocode
+
+```md
+# Pseudocode
+
+## Main Program
+
+```text
+START
+
+    Create LibrarySystem object
+    Create sample books
+    Add sample books to system
+    Create sample member
+    Add sample member to system
+
+    REPEAT
+        Display main menu
+        1. Show all books
+        2. Search book by title
+        3. Borrow book
+        4. Return book
+        5. Reserve book
+        6. View borrowed books
+        0. Exit
+
+        Input user choice
+
+        CASE choice OF
+
+            1:
+                Display all books
+
+            2:
+                Ask user for title
+                Search books by title
+                Display result
+
+            3:
+                Ask user for book ID
+                Attempt to borrow selected book
+
+            4:
+                Ask user for book ID
+                Attempt to return selected book
+
+            5:
+                Ask user for book ID
+                Attempt to reserve selected book
+
+            6:
+                Display borrowed books for member
+
+            0:
+                Display exit message
+
+            DEFAULT:
+                Display invalid choice message
+
+        END CASE
+
+    UNTIL choice = 0
+
+END
