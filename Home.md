@@ -31,3 +31,6 @@
 7. The system should be reliable by rejecting invalid actions such as borrowing unavailable books.
 8. The system should compile and run in Visual Studio Code using a standard C++ compiler.
 9. The system is a partial implementation and stores data in memory only during program execution.
+
+## Class diagram
+<img width="1360" height="813" alt="image" src="https://github.com/user-attachments/assets/f9fe3deb-d0e0-4c27-b95e-cf34e53e9184" />
