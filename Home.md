@@ -32,7 +32,7 @@
 8. The system should compile and run in Visual Studio Code using a standard C++ compiler.
 9. The system is a partial implementation and stores data in memory only during program execution.
 
-# Class Diagram
+## Class Diagram
 
 ```mermaid
 classDiagram
