@@ -32,8 +32,85 @@
 8. The system should compile and run in Visual Studio Code using a standard C++ compiler.
 9. The system is a partial implementation and stores data in memory only during program execution.
 
-## Class diagram
-<img width="1360" height="813" alt="image" src="https://github.com/user-attachments/assets/f9fe3deb-d0e0-4c27-b95e-cf34e53e9184" />
+## Class Diagram
+
+```mermaid
+classDiagram
+    class User {
+        #int userId
+        #string name
+        #string password
+        +User()
+        +User(int id, string n, string p)
+        +getUserId()
+        +getName()
+        +login(inputPassword)
+        +showMenu()
+    }
+
+    class Member {
+        -vector~int~ borrowedBooks
+        +Member()
+        +Member(int id, string n, string p)
+        +addBorrowedBook(bookId)
+        +removeBorrowedBook(bookId)
+        +viewBorrowedBooks()
+        +getBorrowedBooks()
+        +showMenu()
+    }
+
+    class Librarian {
+        +Librarian()
+        +Librarian(int id, string n, string p)
+        +showMenu()
+    }
+
+    class Administrator {
+        +Administrator()
+        +Administrator(int id, string n, string p)
+        +showMenu()
+    }
+
+    class Book {
+        -int bookId
+        -string title
+        -string author
+        -string status
+        -int borrowedBy
+        -int reservedBy
+        +Book()
+        +Book(int id, string t, string a)
+        +getBookId()
+        +getTitle()
+        +getAuthor()
+        +getStatus()
+        +getBorrowedBy()
+        +getReservedBy()
+        +setStatus(newStatus)
+        +setBorrowedBy(memberId)
+        +setReservedBy(memberId)
+        +display()
+    }
+
+    class LibrarySystem {
+        -vector~Book~ books
+        -vector~Member~ members
+        +addBook(book)
+        +addMember(member)
+        +showAllBooks()
+        +searchByTitle(title)
+        +borrowBook(memberId, bookId)
+        +returnBook(memberId, bookId)
+        +reserveBook(memberId, bookId)
+        +findBookById(bookId)
+        +findMemberById(memberId)
+    }
+
+    User <|-- Member
+    User <|-- Librarian
+    User <|-- Administrator
+    LibrarySystem o-- Book
+    LibrarySystem o-- Member
 
 ## Pseudocode
 
@@ -203,84 +280,3 @@ END FUNCTION
 | T13 | Return a book that the member did not borrow | Attempt to return a book not borrowed by the logged member | System displays `This member did not borrow that book.` | Invalid return rejected correctly | Pass |
 | T14 | Enter an invalid menu option | Menu option such as `9` | System displays `Invalid choice.` | Invalid menu input handled correctly | Pass |
 | T15 | Exit the program | Menu option `0` | System displays exit message and program ends | Program exited correctly | Pass |
-
-
-# Class Diagram
-
-```mermaid
-classDiagram
-    class User {
-        #int userId
-        #string name
-        #string password
-        +User()
-        +User(int id, string n, string p)
-        +getUserId()
-        +getName()
-        +login(inputPassword)
-        +showMenu()
-    }
-
-    class Member {
-        -vector~int~ borrowedBooks
-        +Member()
-        +Member(int id, string n, string p)
-        +addBorrowedBook(bookId)
-        +removeBorrowedBook(bookId)
-        +viewBorrowedBooks()
-        +getBorrowedBooks()
-        +showMenu()
-    }
-
-    class Librarian {
-        +Librarian()
-        +Librarian(int id, string n, string p)
-        +showMenu()
-    }
-
-    class Administrator {
-        +Administrator()
-        +Administrator(int id, string n, string p)
-        +showMenu()
-    }
-
-    class Book {
-        -int bookId
-        -string title
-        -string author
-        -string status
-        -int borrowedBy
-        -int reservedBy
-        +Book()
-        +Book(int id, string t, string a)
-        +getBookId()
-        +getTitle()
-        +getAuthor()
-        +getStatus()
-        +getBorrowedBy()
-        +getReservedBy()
-        +setStatus(newStatus)
-        +setBorrowedBy(memberId)
-        +setReservedBy(memberId)
-        +display()
-    }
-
-    class LibrarySystem {
-        -vector~Book~ books
-        -vector~Member~ members
-        +addBook(book)
-        +addMember(member)
-        +showAllBooks()
-        +searchByTitle(title)
-        +borrowBook(memberId, bookId)
-        +returnBook(memberId, bookId)
-        +reserveBook(memberId, bookId)
-        +findBookById(bookId)
-        +findMemberById(memberId)
-    }
-
-    User <|-- Member
-    User <|-- Librarian
-    User <|-- Administrator
-    LibrarySystem o-- Book
-    LibrarySystem o-- Member
