@@ -4,21 +4,21 @@
 
 ### Functional Requirements
 
-1. The system shall allow books to be added to the library system.
-2. The system shall allow all stored books to be displayed.
-3. The system shall allow a member to search for a book by title.
-4. The system shall allow a member to borrow a book if it is available.
-5. The system shall prevent borrowing if the book is already borrowed.
-6. The system shall allow a member to return a borrowed book.
-7. The system shall allow a member to reserve a book if it is currently borrowed.
-8. The system shall prevent a book from being reserved more than once at the same time.
-9. The system shall record which member borrowed a book.
-10. The system shall record which member reserved a book.
-11. The system shall allow a member to view their borrowed books.
-12. The system shall limit each member to borrowing a maximum of 5 books.
-13. The system shall automatically update the status of a book when it is borrowed.
-14. The system shall automatically update the status of a book when it is returned.
-15. The system shall provide a simple console menu for user interaction.
+1. The system should allow books to be added to the library system.
+2. The system should allow all stored books to be displayed.
+3. The system should allow a member to search for a book by title.
+4. The system should allow a member to borrow a book if it is available.
+5. The system should prevent borrowing if the book is already borrowed.
+6. The system should allow a member to return a borrowed book.
+7. The system should allow a member to reserve a book if it is currently borrowed.
+8. The system should prevent a book from being reserved more than once at the same time.
+9. The system should record which member borrowed a book.
+10. The system should record which member reserved a book.
+11. The system should allow a member to view their borrowed books.
+12. The system should limit each member to borrowing a maximum of 5 books.
+13. The system should automatically update the status of a book when it is borrowed.
+14. The system should automatically update the status of a book when it is returned.
+15. The system should provide a simple console menu for user interaction.
 
 ### Non-Functional Requirements
 
