@@ -1,0 +1,33 @@
+# Smart Library Management System (SLMS)
+
+## Requirements
+
+### Functional Requirements
+
+1. The system shall allow books to be added to the library system.
+2. The system shall allow all stored books to be displayed.
+3. The system shall allow a member to search for a book by title.
+4. The system shall allow a member to borrow a book if it is available.
+5. The system shall prevent borrowing if the book is already borrowed.
+6. The system shall allow a member to return a borrowed book.
+7. The system shall allow a member to reserve a book if it is currently borrowed.
+8. The system shall prevent a book from being reserved more than once at the same time.
+9. The system shall record which member borrowed a book.
+10. The system shall record which member reserved a book.
+11. The system shall allow a member to view their borrowed books.
+12. The system shall limit each member to borrowing a maximum of 5 books.
+13. The system shall automatically update the status of a book when it is borrowed.
+14. The system shall automatically update the status of a book when it is returned.
+15. The system shall provide a simple console menu for user interaction.
+
+### Non-Functional Requirements
+
+1. The system should be easy to use through a menu-driven console interface.
+2. The system should be implemented using object-oriented programming in C++.
+3. The system should demonstrate encapsulation through private data members and public member functions.
+4. The system should demonstrate inheritance using a general `User` class and specialised child classes.
+5. The system should demonstrate polymorphism through overridden member functions such as `showMenu()`.
+6. The system should be maintainable by separating classes into header and source files.
+7. The system should be reliable by rejecting invalid actions such as borrowing unavailable books.
+8. The system should compile and run in Visual Studio Code using a standard C++ compiler.
+9. The system is a partial implementation and stores data in memory only during program execution.
